@@ -1,1 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <title>Shaiya Hub | Comunidade Shaiya</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080b12;
+            color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #0d111b;
+            border-bottom: 1px solid #242b3a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: auto;
+            padding: 18px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #d6a84f;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #b7becb;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #d6a84f;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background:
+                radial-gradient(circle at center, #182033 0%, #080b12 65%);
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: #d6a84f;
+        }
+
+        .hero p {
+            color: #aeb6c5;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #d6a84f;
+            color: #080b12;
+        }
+
+        .btn-secondary {
+            border: 1px solid #343d50;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* CONTAINER */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 70px 25px;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .section-title p {
+            color: #858e9f;
+        }
+
+        /* SERVERS */
+
+        .servers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .server {
+            background: #101521;
+            border: 1px solid #242c3b;
+            border-radius: 12px;
+            padding: 25px;
+            transition: 0.25s;
+        }
+
+        .server:hover {
+            transform: translateY(-5px);
+            border-color: #d6a84f;
+        }
+
+        .server-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .server h3 {
+            font-size: 21px;
+        }
+
+        .status {
+            color: #55d88b;
+            font-size: 13px;
+        }
+
+        .server-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            color: #9da6b6;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .server-button {
+            display: block;
+            text-align: center;
+            padding: 11px;
+            border-radius: 7px;
+            background: #1b2332;
+            color: white;
+        }
+
+        .server-button:hover {
+            background: #d6a84f;
+            color: #080b12;
+        }
+
+        /* FEATURES */
+
+        .features {
+            background: #0d111b;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            background: #101521;
+            border: 1px solid #242c3b;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #8f98a8;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* CTA */
+
+        .cta {
+            text-align: center;
+            background: #101521;
+            border: 1px solid #242c3b;
+            border-radius: 15px;
+            padding: 55px 25px;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #929aaa;
+            margin-bottom: 25px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid #242b3a;
+            padding: 35px 20px;
+            text-align: center;
+            color: #70798a;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            nav {
+                display: none;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .container {
+                padding: 50px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+
+        <div class="logo">
+            SHAIYA <span>HUB</span>
+        </div>
+
+        <nav>
+            <a href="#servidores">Servidores</a>
+            <a href="#builds">Builds</a>
+            <a href="#eventos">Eventos</a>
+            <a href="#noticias">Notícias</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            SHAIYA <span>HUB</span>
+        </h1>
+
+        <p>
+            O centro da comunidade Shaiya.
+            Encontre servidores, builds, eventos,
+            notícias e tudo sobre o universo de Shaiya em um só lugar.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#servidores" class="btn btn-primary">
+                🔥 Encontrar Servidor
+            </a>
+
+            <a href="#builds" class="btn btn-secondary">
+                ⚔️ Ver Builds
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section id="servidores">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>🔥 Servidores em Destaque</h2>
+
+            <p>
+                Encontre os principais servidores de Shaiya.
+            </p>
+
+        </div>
+
+
+        <div class="servers">
+
+            <div class="server">
+
+                <div class="server-top">
+
+                    <h3>Altars of Etain</h3>
+
+                    <div class="status">
+                        ● ONLINE
+                    </div>
+
+                </div>
+
+                <div class="server-info">
+
+                    <span>🌎 US</span>
+                    <span>⚔️ PvP</span>
+                    <span>👥 Players</span>
+                    <span>⭐ Destaque</span>
+
+                </div>
+
+                <a href="#" class="server-button">
+                    Ver servidor
+                </a>
+
+            </div>
+
+
+            <div class="server">
+
+                <div class="server-top">
+
+                    <h3>Seu Servidor</h3>
+
+                    <div class="status">
+                        ● ONLINE
+                    </div>
+
+                </div>
+
+                <div class="server-info">
+
+                    <span>🌎 Global</span>
+                    <span>⚔️ PvP</span>
+                    <span>👥 Players</span>
+                    <span>⭐ Destaque</span>
+
+                </div>
+
+                <a href="#" class="server-button">
+                    Ver servidor
+                </a>
+
+            </div>
+
+
+            <div class="server">
+
+                <div class="server-top">
+
+                    <h3>Seu Servidor</h3>
+
+                    <div class="status">
+                        ● ONLINE
+                    </div>
+
+                </div>
+
+                <div class="server-info">
+
+                    <span>🌎 BR</span>
+                    <span>⚔️ PvP</span>
+                    <span>👥 Players</span>
+                    <span>⭐ Destaque</span>
+
+                </div>
+
+                <a href="#" class="server-button">
+                    Ver servidor
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>⚔️ Explore o Shaiya</h2>
+
+            <p>
+                Tudo que você precisa para evoluir e dominar o jogo.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <div class="feature" id="builds">
+
+                <div class="feature-icon">
+                    ⚔️
+                </div>
+
+                <h3>Builds</h3>
+
+                <p>
+                    Encontre builds para Fighter, Warrior,
+                    Defender, Guardian, Archer, Ranger,
+                    Mage, Pagan, Priest e Oracle.
+                </p>
+
+            </div>
+
+
+            <div class="feature" id="eventos">
+
+                <div class="feature-icon">
+                    📅
+                </div>
+
+                <h3>Eventos</h3>
+
+                <p>
+                    Acompanhe eventos, guerras,
+                    campeonatos e atividades dos servidores.
+                </p>
+
+            </div>
+
+
+            <div class="feature" id="noticias">
+
+                <div class="feature-icon">
+                    📰
+                </div>
+
+                <h3>Notícias</h3>
+
+                <p>
+                    Novidades, atualizações, lançamentos
+                    e notícias da comunidade Shaiya.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🏆
+                </div>
+
+                <h3>Ranking</h3>
+
+                <p>
+                    Compare servidores e descubra
+                    quais estão movimentando a comunidade.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="container">
+
+    <div class="cta">
+
+        <h2>🚀 Seu servidor no Shaiya Hub</h2>
+
+        <p>
+            Em breve administradores poderão cadastrar
+            seus servidores e aparecer para milhares de jogadores.
+        </p>
+
+        <a href="#" class="btn btn-primary">
+            Quero divulgar meu servidor
+        </a>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    © 2026 Shaiya Hub — Comunidade Shaiya
+
+</footer>
+
+</body>
+</html>
